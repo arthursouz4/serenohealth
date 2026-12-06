@@ -1,7 +1,7 @@
-# Visual do Sereno
+# Finalização do Sereno
 
-- [x] Definir uma direção visual de jardim editorial, acolhedora e sofisticada
-- [x] Refinar navegação, hierarquia, cartões, botões e estados em todas as telas
-- [x] Dar mais presença à Flora e enriquecer o movimento ambiente sem perder leveza
-- [x] Revisar celular, desktop, modo escuro e texto ampliado
-- [x] Testar as quatro seções no navegador e corrigir problemas visuais ou de execução
+- [ ] Remodelar a Flora como uma coelha fofa com anatomia, focinho, patas e tulipa branca detalhada
+- [ ] Refinar movimentos, expressões, interações e enquadramento da Flora nas quatro seções
+- [ ] Adicionar nome, nascimento, cidade e lembrete pessoal editáveis
+- [ ] Detalhar resumo, privacidade, backup e exclusão confirmada dos dados locais
+- [ ] Testar as quatro seções, o perfil, a persistência e o visual em desktop e celular
