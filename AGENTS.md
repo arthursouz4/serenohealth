@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Sereno app
+- App code lives in src/sereno/ (imported from an AI Studio archive); the / route renders it inside ClientOnly because state loads from localStorage on first render.
+- Progress is stored per-browser in localStorage, matching the source app (no accounts or backend).
