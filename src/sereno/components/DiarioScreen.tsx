@@ -172,7 +172,7 @@ export function DiarioScreen({
                   whileTap={{ scale: 0.96 }}
                   aria-pressed={isSelected}
                   onClick={() => onSelectMood(mood.name, mood.floraResponse)}
-                  className={`inline-flex items-center gap-2 min-h-[48px] px-4 py-2.5 rounded-full font-label text-label-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
+                  className={`sereno-chip inline-flex items-center gap-2 min-h-[48px] px-4 py-2.5 rounded-full font-label text-label-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
                     isSelected
                       ? `${mood.activeBgClass} border border-light-primary dark:border-dark-primary text-light-on-primary-container dark:text-dark-on-surface shadow-xs`
                       : 'bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-baby-blue-soft/70 dark:hover:bg-dark-surface-container'
@@ -223,7 +223,7 @@ export function DiarioScreen({
                 value={journalText}
                 onChange={(e) => setJournalText(e.target.value)}
                 placeholder="O que marcou o seu dia até agora? Escreva sem pressa..."
-                className="w-full min-h-[112px] px-4 py-3 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant resize-none transition-colors focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-baby-blue-soft focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-low"
+                className="sereno-input w-full min-h-[128px] px-4 py-3.5 rounded-[20px] bg-light-surface-container-low/75 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/85 dark:placeholder:text-dark-on-surface-variant resize-none transition-colors focus:outline-none focus:border-light-primary focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-low"
               />
 
               <div className="flex flex-col gap-2">
@@ -244,7 +244,7 @@ export function DiarioScreen({
                         whileTap={{ scale: 0.96 }}
                         aria-pressed={isPressed}
                         onClick={() => onToggleTag(tag)}
-                        className={`inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full font-label text-label-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
+                        className={`sereno-chip inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full font-label text-label-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
                           isPressed
                             ? 'bg-baby-blue-soft dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary text-light-on-primary-container dark:text-dark-on-primary-container'
                             : 'bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-baby-blue-soft/70 dark:hover:bg-dark-surface-container-high'
@@ -263,8 +263,9 @@ export function DiarioScreen({
                 type="button"
                 whileTap={{ scale: 0.985 }}
                 onClick={handleSave}
-                className="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-2xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-150 hover:opacity-92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                className="sereno-primary-action w-full inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3 rounded-[18px] bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-150 hover:opacity-92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
               >
+                <MaterialIcon name="edit_note" className="text-[20px]" />
                 <span>Salvar registro</span>
               </motion.button>
 
@@ -325,10 +326,10 @@ export function DiarioScreen({
               >
                 <defs>
                   <linearGradient id="moodAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.45" />
+                    <stop offset="0%" stopColor="var(--sereno-chart-area)" stopOpacity="0.45" />
                     <stop
                       offset="100%"
-                      stopColor="#E0F2FE"
+                      stopColor="var(--color-baby-blue-soft)"
                       stopOpacity="0.05"
                     />
                   </linearGradient>
@@ -338,7 +339,7 @@ export function DiarioScreen({
                   y1="20"
                   x2="290"
                   y2="20"
-                  stroke="#C2C7D0"
+                  stroke="var(--sereno-chart-grid)"
                   strokeDasharray="3 3"
                   strokeWidth="1"
                   opacity="0.7"
@@ -348,7 +349,7 @@ export function DiarioScreen({
                   y1="50"
                   x2="290"
                   y2="50"
-                  stroke="#C2C7D0"
+                  stroke="var(--sereno-chart-grid)"
                   strokeDasharray="3 3"
                   strokeWidth="1"
                   opacity="0.7"
@@ -358,7 +359,7 @@ export function DiarioScreen({
                   y1="80"
                   x2="290"
                   y2="80"
-                  stroke="#C2C7D0"
+                  stroke="var(--sereno-chart-grid)"
                   strokeDasharray="3 3"
                   strokeWidth="1"
                   opacity="0.7"
@@ -368,7 +369,7 @@ export function DiarioScreen({
                 <path
                   d={linePath}
                   fill="none"
-                  stroke="#2B6193"
+                  stroke="var(--sereno-chart-line)"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />
@@ -383,7 +384,7 @@ export function DiarioScreen({
                       cy={pt.y}
                       r={isActive || isToday ? 6 : 4.5}
                       fill={pt.fill}
-                      stroke="#2B6193"
+                      stroke="var(--sereno-chart-line)"
                       strokeWidth={isActive ? 2.8 : 2.2}
                       className="cursor-pointer transition-all"
                       onMouseEnter={() => setInspectedDay(pt.day)}

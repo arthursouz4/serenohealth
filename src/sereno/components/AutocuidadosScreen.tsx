@@ -119,35 +119,50 @@ export function AutocuidadosScreen({
   return (
     <div className="flex flex-col gap-6">
       {/* Sereno White-Tulip Care Summary Banner (no duplicate 2D bunny) */}
-      <div className="w-full rounded-2xl bg-baby-blue-soft/90 dark:bg-dark-primary-container border border-light-primary-container dark:border-dark-primary/40 p-4 flex items-center gap-3.5 sereno-card">
-        <span
-          className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-tulip-white dark:bg-dark-surface-container-lowest border border-light-primary-container/80 dark:border-dark-outline-variant text-light-primary dark:text-dark-primary shrink-0"
-          aria-hidden="true"
-        >
-          <WhiteTulipEmblem size={22} />
-        </span>
-        <div className="flex flex-col gap-0.5 min-w-0">
-          <div className="flex items-center flex-wrap gap-1.5 font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container">
-            <span className="font-bold">Sua pausa de autocuidado</span>
-            <span aria-hidden="true">·</span>
-            <span className="opacity-85">
+      <div className="sereno-care-banner sereno-card w-full border p-5 flex flex-col gap-4">
+        <div className="flex items-center gap-3.5">
+          <span
+            className="sereno-brand-mark inline-flex items-center justify-center w-12 h-12 rounded-[18px] bg-tulip-white dark:bg-dark-surface-container-lowest border border-light-primary-container/60 dark:border-dark-outline-variant text-light-primary dark:text-dark-primary shrink-0"
+            aria-hidden="true"
+          >
+            <WhiteTulipEmblem size={23} />
+          </span>
+          <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex items-center flex-wrap gap-1.5 text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span className="font-headline text-lg font-semibold">Sua pausa de autocuidado</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-label text-label-sm opacity-80">
+                {allHabitsDone
+                  ? 'Todos os hábitos concluídos'
+                  : `${completedCount} de ${habits.length} cuidados hoje`}
+              </span>
+            </div>
+            <p className="font-body text-body-md text-light-on-primary-container/85 dark:text-dark-on-primary-container/85 text-pretty">
               {allHabitsDone
-                ? 'Todos os hábitos concluídos'
-                : `${completedCount} de ${habits.length} cuidados hoje`}
-            </span>
+                ? 'Que orgulho! Você cuidou de si com muito carinho hoje. Aproveite uma respiração tranquila com a Flora.'
+                : 'Respire no seu próprio ritmo. Cada pequeno hábito concluído é uma semente de bem-estar.'}
+            </p>
           </div>
-          <p className="font-body text-body-md text-light-on-primary-container dark:text-dark-on-primary-container text-pretty">
-            {allHabitsDone
-              ? 'Que orgulho! Você cuidou de si com muito carinho hoje. Aproveite uma respiração tranquila com a Flora.'
-              : 'Respire no seu próprio ritmo. Cada pequeno hábito concluído é uma semente de bem-estar.'}
-          </p>
+        </div>
+        <div
+          className="sereno-progress-track ml-1"
+          role="progressbar"
+          aria-label="Progresso dos cuidados de hoje"
+          aria-valuemin={0}
+          aria-valuemax={habits.length}
+          aria-valuenow={completedCount}
+        >
+          <div
+            className="sereno-progress-fill"
+            style={{ width: `${habits.length ? (completedCount / habits.length) * 100 : 0}%` }}
+          />
         </div>
       </div>
 
       <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6">
         {/* Section 1: Guided Breathing */}
         <section aria-labelledby="breathing-heading" className="lg:col-span-6">
-          <article className="w-full rounded-2xl bg-baby-blue-soft dark:bg-dark-primary-container border border-light-primary-container dark:border-dark-primary/40 p-5 flex flex-col gap-4 sereno-card">
+          <article className="sereno-breathing-card w-full rounded-2xl bg-baby-blue-soft dark:bg-dark-primary-container border border-light-primary-container dark:border-dark-primary/40 p-5 flex flex-col gap-4 sereno-card">
             <header className="flex items-center justify-between gap-2">
               <div className="flex flex-col">
                 <h2
@@ -183,7 +198,7 @@ export function AutocuidadosScreen({
                     whileTap={{ scale: 0.96 }}
                     aria-pressed={isSelected}
                     onClick={() => handleSelectRhythm(rhythm.id)}
-                    className={`inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full font-label text-label-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
+                    className={`sereno-chip inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full font-label text-label-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
                       isSelected
                         ? 'bg-tulip-white dark:bg-dark-surface-container-lowest border border-light-primary dark:border-dark-primary text-light-on-primary-container dark:text-dark-primary shadow-xs'
                         : 'bg-light-surface-container-lowest/80 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-tulip-white dark:hover:bg-dark-surface-container-high'
@@ -257,8 +272,9 @@ export function AutocuidadosScreen({
                 type="button"
                 whileTap={{ scale: 0.985 }}
                 onClick={handleToggleBreathing}
-                className="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-2xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-150 hover:opacity-92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                className="sereno-primary-action w-full inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3 rounded-[18px] bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-150 hover:opacity-92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
               >
+                <MaterialIcon name={running ? 'pause' : 'play_arrow'} filled className="text-[19px]" />
                 <span>
                   {running ? 'Pausar respiração' : 'Iniciar respiração'}
                 </span>
@@ -387,7 +403,7 @@ export function AutocuidadosScreen({
                     placeholder="Ex: Tomar um chá morno"
                     value={newHabitTitle}
                     onChange={(e) => setNewHabitTitle(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary"
+                    className="sereno-input w-full min-h-[44px] px-3.5 py-2 rounded-[16px] bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary"
                   />
                   <label htmlFor="new-habit-subtitle" className="sr-only">
                     Categoria do cuidado
@@ -398,7 +414,7 @@ export function AutocuidadosScreen({
                     placeholder="Categoria (ex: Acolhimento)"
                     value={newHabitSubtitle}
                     onChange={(e) => setNewHabitSubtitle(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary"
+                    className="sereno-input w-full min-h-[44px] px-3.5 py-2 rounded-[16px] bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary"
                   />
                   <div className="flex gap-2 justify-end">
                     <button

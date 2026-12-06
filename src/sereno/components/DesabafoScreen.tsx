@@ -17,20 +17,22 @@ export function DesabafoPrivacyBanner({
   statusText = 'Aqui você pode falar tudo sem filtros ou julgamentos. Estou ouvindo com carinho.',
 }: DesabafoPrivacyBannerProps) {
   return (
-    <div className="w-full flex items-center gap-2 sm:gap-4">
-      <Flora3DCanvas
-        expression={expression}
-        size="md"
-        interactive
-        ariaLabel="Mascote Flora em 3D acompanhando seu desabafo privado"
-      />
+    <div className="sereno-flora-guide w-full">
+      <div className="sereno-flora-stage">
+        <Flora3DCanvas
+          expression={expression}
+          size="md"
+          interactive
+          ariaLabel="Mascote Flora em 3D acompanhando seu desabafo privado"
+        />
+      </div>
 
-      <div className="flex-1 min-w-0 rounded-2xl rounded-tl-md bg-baby-blue-soft/90 dark:bg-dark-primary-container border border-light-primary-container dark:border-dark-primary/40 p-4 flex flex-col gap-1.5 sereno-card">
-        <div className="flex items-center gap-1.5 font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container">
+      <div className="sereno-flora-speech flex flex-col gap-2">
+        <div className="flex items-center gap-1.5 text-light-on-primary-container dark:text-dark-on-primary-container">
           <MaterialIcon name="lock" filled className="text-[15px]" />
-          <span className="font-bold">Espaço 100% privado</span>
+          <span className="font-headline text-[15px] font-semibold">Espaço 100% privado</span>
         </div>
-        <p className="font-body text-body-md text-light-on-primary-container dark:text-dark-on-primary-container text-pretty">
+        <p className="font-body text-body-md leading-relaxed text-light-on-primary-container dark:text-dark-on-primary-container text-pretty lg:text-[15px]">
           {statusText}
         </p>
       </div>
@@ -124,7 +126,7 @@ export function DesabafoScreen({
                 type="button"
                 whileTap={{ scale: 0.96 }}
                 onClick={() => handleUseStarter(item.starterText)}
-                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-150 hover:bg-baby-blue-soft dark:hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0"
+                className="sereno-chip inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-150 hover:bg-baby-blue-soft dark:hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0"
               >
                 <span>{item.label}</span>
               </motion.button>
@@ -158,7 +160,7 @@ export function DesabafoScreen({
                 value={ventText}
                 onChange={(e) => handleTextChange(e.target.value)}
                 placeholder="O que está pesando no seu coração agora? Escreva livremente..."
-                className="w-full min-h-[140px] px-4 py-3 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant resize-none transition-colors focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-baby-blue-soft focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-low"
+                className="sereno-input w-full min-h-[156px] px-4 py-3.5 rounded-[20px] bg-light-surface-container-low/75 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/85 dark:placeholder:text-dark-on-surface-variant resize-none transition-colors focus:outline-none focus:border-light-primary focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-low"
               />
             </div>
 
@@ -168,8 +170,9 @@ export function DesabafoScreen({
                 whileTap={{ scale: 0.985 }}
                 disabled={isThinking}
                 onClick={handleShareWithFlora}
-                className="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-2xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-150 hover:opacity-92 disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                className="sereno-primary-action w-full inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3 rounded-[18px] bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-150 hover:opacity-92 disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
               >
+                <MaterialIcon name="favorite" className="text-[19px]" />
                 <span>Compartilhar com a Flora</span>
               </motion.button>
 

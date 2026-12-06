@@ -44,7 +44,7 @@ export function LibrarySearchBar({
           value={query}
           onChange={(e) => onChangeQuery(e.target.value)}
           placeholder="Buscar artigos, guias ou temas..."
-          className="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant sereno-card transition-colors focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-baby-blue-soft"
+          className="sereno-input w-full min-h-[52px] pl-12 pr-4 py-3 rounded-[20px] bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant sereno-card transition-colors focus:outline-none focus:border-light-primary"
         />
       </div>
     </label>
@@ -155,7 +155,7 @@ export function ConteudoScreen({
                 whileTap={{ scale: 0.96 }}
                 aria-pressed={isSelected}
                 onClick={() => setActiveCategory(category)}
-                className={`inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full font-label text-label-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
+                className={`sereno-chip inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full font-label text-label-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
                   isSelected
                     ? 'bg-baby-blue-soft dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary text-light-on-primary-container dark:text-dark-on-primary-container shadow-xs'
                     : 'bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-baby-blue-soft/70 dark:hover:bg-dark-surface-container'
@@ -178,7 +178,7 @@ export function ConteudoScreen({
                 type="button"
                 whileTap={{ scale: 0.99 }}
                 onClick={() => setSelectedArticle(FEATURED_ARTICLE)}
-                className="w-full text-left rounded-2xl bg-baby-blue-soft dark:bg-dark-primary-container border border-light-primary-container dark:border-dark-primary/40 p-4 flex flex-col gap-3 sereno-card transition-all duration-150 hover:-translate-y-0.5 hover:bg-light-primary-container/50 dark:hover:bg-dark-primary-container/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                className="sereno-featured-card w-full text-left rounded-2xl bg-baby-blue-soft dark:bg-dark-primary-container border border-light-primary-container dark:border-dark-primary/40 p-4 flex flex-col gap-3 sereno-card transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
               >
                 {!featuredImgFailed ? (
                   <img
@@ -334,7 +334,7 @@ export function ConteudoScreen({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelectedArticle(null)}
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-sm p-0 sm:p-4"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-sereno-overlay backdrop-blur-md p-0 sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="reader-modal-title"
@@ -345,7 +345,7 @@ export function ConteudoScreen({
               exit={{ opacity: 0, y: 20, scale: 0.98 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-4 max-h-[88vh] overflow-y-auto shadow-2xl"
+              className="sereno-modal w-full max-w-lg rounded-t-[30px] sm:rounded-[30px] bg-light-surface-container-lowest dark:bg-dark-surface-container-low border p-6 flex flex-col gap-4 max-h-[88vh] overflow-y-auto"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-col gap-1">
@@ -424,7 +424,7 @@ export function ConteudoScreen({
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(null)}
-                  className="min-h-[48px] px-6 py-2.5 rounded-2xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity whitespace-nowrap"
+                  className="sereno-primary-action min-h-[48px] px-6 py-2.5 rounded-[18px] bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity whitespace-nowrap"
                 >
                   Concluir leitura
                 </button>

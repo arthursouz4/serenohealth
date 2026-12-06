@@ -71,7 +71,7 @@ export function ProfileModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-sereno-overlay backdrop-blur-md p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="profile-modal-title"
@@ -82,7 +82,7 @@ export function ProfileModal({
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-5 max-h-[90vh] overflow-y-auto shadow-2xl"
+            className="sereno-modal w-full max-w-md rounded-t-[30px] sm:rounded-[30px] bg-light-surface-container-lowest dark:bg-dark-surface-container-low border p-6 flex flex-col gap-5 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -116,7 +116,7 @@ export function ProfileModal({
 
             {/* Summary Metrics Grid */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-3.5 flex flex-col gap-0.5">
+              <div className="sereno-stat rounded-[20px] p-3.5 flex flex-col gap-0.5">
                 <span className="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">
                   {journalCount}
                 </span>
@@ -124,7 +124,7 @@ export function ProfileModal({
                   Registros no diário
                 </span>
               </div>
-              <div className="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-3.5 flex flex-col gap-0.5">
+              <div className="sereno-stat rounded-[20px] p-3.5 flex flex-col gap-0.5">
                 <span className="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">
                   {habitsCompletedCount}/{habitsTotalCount}
                 </span>
@@ -132,7 +132,7 @@ export function ProfileModal({
                   Hábitos hoje
                 </span>
               </div>
-              <div className="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-3.5 flex flex-col gap-0.5">
+              <div className="sereno-stat rounded-[20px] p-3.5 flex flex-col gap-0.5">
                 <span className="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">
                   {breathingCount}
                 </span>
@@ -140,7 +140,7 @@ export function ProfileModal({
                   Pausas de respiração
                 </span>
               </div>
-              <div className="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-3.5 flex flex-col gap-0.5">
+              <div className="sereno-stat rounded-[20px] p-3.5 flex flex-col gap-0.5">
                 <span className="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">
                   {bookmarksCount}
                 </span>
@@ -165,11 +165,11 @@ export function ProfileModal({
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
                   maxLength={32}
-                  className="flex-1 min-h-[48px] px-4 py-2.5 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-lg text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-baby-blue-soft"
+                  className="sereno-input flex-1 min-h-[48px] px-4 py-2.5 rounded-[18px] bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-lg text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary"
                 />
                 <button
                   type="submit"
-                  className="min-h-[48px] px-5 py-2.5 rounded-2xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  className="sereno-primary-action min-h-[48px] px-5 py-2.5 rounded-[18px] bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                 >
                   Salvar
                 </button>

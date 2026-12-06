@@ -91,13 +91,13 @@ export function Flora3DCanvas({
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 0.96;
     renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(
       isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2)
     );
     renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     const initWidth = Math.max(container.clientWidth, 120);
     const initHeight = Math.max(container.clientHeight, 120);
@@ -105,6 +105,7 @@ export function Flora3DCanvas({
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
+    renderer.domElement.setAttribute('aria-hidden', 'true');
 
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
@@ -128,10 +129,10 @@ export function Flora3DCanvas({
     camera.lookAt(0, 1.12, 0);
 
     // Soft Three-Point Studio Lighting Rig
-    const hemiLight = new THREE.HemisphereLight('#EAF6FF', '#F3ECE4', 1.1);
+    const hemiLight = new THREE.HemisphereLight('#EAF6FF', '#F3ECE4', 0.9);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#FFF8EE', 1.48);
+    const keyLight = new THREE.DirectionalLight('#FFF8EE', 1.28);
     keyLight.position.set(2.6, 4.2, 3.8);
     if (!isSoftwareGl) {
       keyLight.castShadow = true;
@@ -187,7 +188,8 @@ export function Flora3DCanvas({
     });
     resizeObserver.observe(container);
 
-    const clock = new THREE.Clock();
+    let previousTime = performance.now();
+    const startedAt = previousTime;
     let frameId = 0;
     let disposed = false;
 
@@ -218,8 +220,10 @@ export function Flora3DCanvas({
 
     const tick = () => {
       if (disposed) return;
-      const delta = Math.min(clock.getDelta(), 0.05);
-      const elapsed = clock.getElapsedTime();
+      const now = performance.now();
+      const delta = Math.min((now - previousTime) / 1000, 0.05);
+      previousTime = now;
+      const elapsed = (now - startedAt) / 1000;
       const {
         expression: expr,
         breathingPhase: bPhase,
@@ -379,6 +383,7 @@ export function Flora3DCanvas({
       rimLight.color.lerp(_targetRimColor, Math.min(1, delta * 3));
 
       renderer.render(scene, camera);
+      container.parentElement?.setAttribute('data-scene-ready', 'true');
 
       if (isSoftwareGl) {
         afterDraw(tick);
@@ -465,10 +470,13 @@ export function Flora3DCanvas({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(186,230,253,0.75)_0%,rgba(254,226,226,0.35)_45%,transparent_70%)] blur-2xl"
+        className="sereno-flora-halo pointer-events-none absolute inset-[12%] rounded-full blur-2xl"
         style={{ animation: 'sereno-flora-glow 5s ease-in-out infinite' }}
       />
       <div ref={containerRef} className="relative w-full h-full" />
+      <span className="sereno-sparkle" aria-hidden="true" />
+      <span className="sereno-sparkle" aria-hidden="true" />
+      <span className="sereno-sparkle" aria-hidden="true" />
     </div>
   );
 }
