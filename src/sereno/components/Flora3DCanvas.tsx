@@ -14,8 +14,8 @@ interface Flora3DCanvasProps {
 }
 
 const SIZE_CLASSES: Record<'md' | 'lg' | 'hero', string> = {
-  md: 'w-28 h-32 sm:w-32 sm:h-36',
-  lg: 'w-40 h-44 sm:w-48 sm:h-52',
+  md: 'w-36 h-40 sm:w-44 sm:h-48',
+  lg: 'w-48 h-52 sm:w-60 sm:h-64',
   hero: 'w-full h-56 sm:h-64',
 };
 
@@ -235,7 +235,10 @@ export function Flora3DCanvas({
         5.5,
         delta
       );
-      const hop = Math.sin(Math.min(pokeBoost, 1) * Math.PI) * 0.22;
+      // Spontaneous playful hops every few seconds so Flora feels alive
+      const autoCycle = elapsed % 6.5;
+      const autoHop = autoCycle < 0.7 ? Math.sin((autoCycle / 0.7) * Math.PI) * 0.16 : 0;
+      const hop = Math.sin(Math.min(pokeBoost, 1) * Math.PI) * 0.26 + autoHop;
 
       // Breathing & idle body kinematics
       let breathScaleTarget = 1 + Math.sin(elapsed * 2.0) * 0.018;
@@ -262,8 +265,11 @@ export function Flora3DCanvas({
         currentBodyScale,
         1 + (currentBodyScale - 1) * 0.55
       );
-      const idleFloat = Math.sin(elapsed * 2.0) * 0.015;
+      const idleFloat = Math.sin(elapsed * 1.3) * 0.05;
       rig.bodyGroup.position.y = 0.06 + hop + idleFloat;
+      // Gentle free-floating drift and sway
+      rig.bodyGroup.position.x = Math.sin(elapsed * 0.55) * 0.08;
+      rig.bodyGroup.rotation.z = Math.sin(elapsed * 0.9) * 0.06 + autoHop * 0.4 * Math.sin(elapsed * 3);
 
       // Subtle ground shadow response to hop & breathing
       const shadowScale = 1 - hop * 0.75 + (currentBodyScale - 1) * 0.6;
@@ -272,7 +278,7 @@ export function Flora3DCanvas({
 
       // Subtle playful rotation on tap + pointer follow
       const targetRootRotY =
-        pointerX * 0.28 + Math.sin(elapsed * 0.7) * 0.05 + pokeBoost * 0.45;
+        pointerX * 0.32 + Math.sin(elapsed * 0.5) * 0.22 + pokeBoost * Math.PI * 2 * (1 - pokeBoost);
       rig.root.rotation.y = THREE.MathUtils.damp(
         rig.root.rotation.y,
         targetRootRotY,
@@ -318,7 +324,7 @@ export function Flora3DCanvas({
               ? 0.92
               : 0.52;
       const earWiggle =
-        Math.sin(elapsed * 2.3) * 0.05 + pokeBoost * Math.sin(elapsed * 18) * 0.2;
+        Math.sin(elapsed * 2.3) * 0.08 + autoHop * 0.6 + pokeBoost * Math.sin(elapsed * 18) * 0.2;
       rig.earLeftPivot.rotation.z = THREE.MathUtils.damp(
         rig.earLeftPivot.rotation.z,
         baseEarZ + earWiggle,
@@ -350,7 +356,7 @@ export function Flora3DCanvas({
         delta
       );
       rig.tulipPivot.rotation.z =
-        -0.14 + Math.sin(elapsed * 1.9) * 0.06;
+        -0.14 + Math.sin(elapsed * 1.9) * 0.12;
 
       // Natural Eye Blinking & Peaceful Breathing Eyes
       const blinkCycle = elapsed % 3.8;
@@ -457,7 +463,12 @@ export function Flora3DCanvas({
           : ''
       }`}
     >
-      <div ref={containerRef} className="w-full h-full" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(186,230,253,0.75)_0%,rgba(254,226,226,0.35)_45%,transparent_70%)] blur-2xl"
+        style={{ animation: 'sereno-flora-glow 5s ease-in-out infinite' }}
+      />
+      <div ref={containerRef} className="relative w-full h-full" />
     </div>
   );
 }
