@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import type { MoodName, TabId } from '../types/flora';
 import { MaterialIcon, WhiteTulipEmblem } from './TulipVisuals';
+import { AccountControl } from '../auth/AccountControl';
 
 export interface NavItem {
   id: TabId;
@@ -331,7 +332,8 @@ export function AppShell({
                 </div>
               </div>
 
-              <div className="sereno-header-note hidden items-center gap-2.5 rounded-full px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant lg:flex">
+              <div className="hidden lg:block"><AccountControl /></div>
+              <div className="sereno-header-note hidden items-center gap-2.5 rounded-full px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant xl:flex">
                 <MaterialIcon
                   name="local_florist"
                   className="text-[18px] text-light-secondary dark:text-dark-secondary"
@@ -379,6 +381,8 @@ export function AppShell({
 
             {headerExtra}
           </header>
+
+          <div className="flex justify-end px-page-margin pb-4 lg:hidden"><AccountControl /></div>
 
           <main
             id="conteudo-principal"

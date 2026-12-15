@@ -89,6 +89,21 @@
   --font-mono: "Source Code Pro", monospace;
 
   --spacing-page-margin: 20px;
+  --color-background: var(--color-light-surface);
+  --color-foreground: var(--color-light-on-surface);
+  --color-primary: var(--color-light-primary);
+  --color-primary-foreground: var(--color-light-on-primary);
+  --color-secondary: var(--color-sereno-sage-soft);
+  --color-secondary-foreground: var(--color-light-on-secondary-container);
+  --color-muted: var(--color-light-surface-container-low);
+  --color-muted-foreground: var(--color-light-on-surface-variant);
+  --color-border: var(--color-light-outline-variant);
+  --color-input: var(--color-light-outline-variant);
+  --color-ring: var(--color-light-primary);
+  --color-accent: var(--color-baby-blue-soft);
+  --color-accent-foreground: var(--color-light-on-primary-container);
+  --color-destructive: var(--color-light-error);
+  --color-destructive-foreground: var(--color-light-on-error);
 }
 
 :root {
@@ -106,6 +121,20 @@
 }
 
 .dark {
+  --color-background: var(--color-dark-surface);
+  --color-foreground: var(--color-dark-on-surface);
+  --color-primary: var(--color-dark-primary);
+  --color-primary-foreground: var(--color-dark-on-primary);
+  --color-secondary: var(--color-dark-secondary-container);
+  --color-secondary-foreground: var(--color-dark-on-secondary-container);
+  --color-muted: var(--color-dark-surface-container-low);
+  --color-muted-foreground: var(--color-dark-on-surface-variant);
+  --color-border: var(--color-dark-outline-variant);
+  --color-input: var(--color-dark-outline);
+  --color-ring: var(--color-dark-primary);
+  --color-accent: var(--color-dark-primary-container);
+  --color-accent-foreground: var(--color-dark-on-primary-container);
+  --color-destructive: var(--color-dark-error);
   --sereno-panel: oklch(0.215 0.018 220 / 0.9);
   --sereno-panel-solid: var(--color-dark-surface-container-low);
   --sereno-panel-border: oklch(0.82 0.055 210 / 0.1);
@@ -730,4 +759,22 @@ html.reduce-motion *::after {
   line-height: 1.1rem;
   letter-spacing: 0.015em;
   font-weight: 600;
+}
+
+.sereno-auth { letter-spacing: 0; }
+.sereno-auth h1, .sereno-auth h2 { letter-spacing: 0; }
+.sereno-auth-welcome { border-right: 1px solid var(--color-border); padding-right: 3rem; }
+.sereno-auth-tab { color: var(--color-muted-foreground); border-bottom: 2px solid transparent; }
+.sereno-auth-tab-active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.sereno-auth-flora > div { width: 100%; }
+.sereno-auth-flora .sereno-flora-halo, .sereno-auth-flora .sereno-sparkle { display: none; }
+:root { --google-button-bg: #FFFFFF; --google-button-border: #747775; --google-button-text: #1F1F1F; }
+.dark { --google-button-bg: #131314; --google-button-border: #8E918F; --google-button-text: #E3E3E3; }
+.sereno-google-button { background: var(--google-button-bg); border-color: var(--google-button-border); color: var(--google-button-text); }
+.sereno-google-button:hover { background: var(--google-button-bg); color: var(--google-button-text); }
+@media (max-width: 1023px) {
+  .sereno-auth-welcome { border-right: none; padding-right: 0; }
+  .sereno-auth-flora { height: 140px; }
+  .sereno-auth-flora > div { height: 170px; }
+  .sereno-auth-welcome > p:last-child { display: none; }
 }

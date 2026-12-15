@@ -32,3 +32,5 @@ use the editor.
 ## Sereno app
 - App code lives in src/sereno/ (imported from an AI Studio archive); the / route renders it inside ClientOnly because state loads from localStorage on first render.
 - Progress is stored per-browser in localStorage, matching the source app (no accounts or backend).
+- Cloud Auth owns access accounts only; wellness progress remains browser-local and is not account-synced, to preserve the existing app without silently uploading emotional data.
+- Authentication screens live in src/sereno/auth and public routes /auth and /reset-password; the root AuthProvider owns the sole auth subscriber so session controls stay consistent.
