@@ -28,12 +28,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') {
+        sessionStorage.setItem('sereno-password-recovery', 'true');
         void navigate({ to: '/reset-password', replace: true });
         return;
       }
       if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
       if (event === 'SIGNED_OUT') { generation++; setUser(null); setLoading(false); }
-      else { void refresh(); void queryClient.invalidateQueries(); }
+      else { window.setTimeout(() => { if (active) void refresh(); }, 0); void queryClient.invalidateQueries(); }
       void router.invalidate();
     });
     void refresh();
